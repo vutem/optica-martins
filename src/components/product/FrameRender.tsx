@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { Product, Shape, Variant } from '../../data/types'
+import { WatchRender } from './WatchRender'
 
 /**
  * Render vetorial de estúdio para armações. Serve de imagem de produto enquanto
@@ -32,6 +33,7 @@ export function FrameRender({ product, variant, view = 'front', className }: { p
   const uid = useId().replace(/:/g, '')
   const v = variant ?? product.variants[0]
   if (product.category === 'lentes') return <ContactLensRender variant={v} view={view} className={className} uid={uid} />
+  if (product.category === 'relogios') return <WatchRender product={product} variant={v} view={view} className={className} uid={uid} />
 
   const shape = product.shape
   const sw = strokeFor(product)
@@ -158,4 +160,5 @@ export const studioBg: Record<string, string> = {
   grau: 'radial-gradient(120% 90% at 50% 10%, #FFFFFF 0%, #EEEDE8 55%, #DCDBD5 100%)',
   sol: 'radial-gradient(120% 90% at 50% 10%, #F7F2EA 0%, #E9E1D4 55%, #D6CBB9 100%)',
   lentes: 'radial-gradient(120% 90% at 50% 10%, #FFFFFF 0%, #E4EEF3 55%, #C9DDE7 100%)',
+  relogios: 'radial-gradient(120% 90% at 50% 10%, #4A4C52 0%, #2E3035 50%, #1A1B1E 100%)',
 }

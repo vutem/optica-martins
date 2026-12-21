@@ -6,9 +6,7 @@ import { useGo } from '../../lib/useGo'
 import { Button } from '../ui/Button'
 import { SplitTitle } from '../ui/Reveal'
 
-const IMG_W = 1600
-const IMG_H = 837
-const ZOOM = 1.45
+const ZOOM = 1.6
 const LENS_R = 105
 
 export function Hero({ started }: { started: boolean }) {
@@ -54,12 +52,11 @@ export function Hero({ started }: { started: boolean }) {
     const inside = cx > 0 && cy > 0 && cx < f.width && cy < f.height
     setLensOn(inside)
     if (!inside) return
-    // geometria do object-cover alinhado à direita
-    const s = Math.max(f.width / IMG_W, f.height / IMG_H)
-    const W = IMG_W * s
-    const H = IMG_H * s
-    const ox = (f.width - W) * 0.34
-    const oy = (f.height - H) / 2
+    // no desktop a foto ocupa o quadro inteiro, sem corte
+    const W = f.width
+    const H = f.height
+    const ox = 0
+    const oy = 0
     lens.style.transform = `translate3d(${cx - LENS_R}px, ${cy - LENS_R}px, 0)`
     lens.style.backgroundSize = `${W * ZOOM}px ${H * ZOOM}px`
     lens.style.backgroundPosition = `${LENS_R - (cx - ox) * ZOOM}px ${LENS_R - (cy - oy) * ZOOM}px`
@@ -77,19 +74,26 @@ export function Hero({ started }: { started: boolean }) {
         my.set(0)
         setLensOn(false)
       }}
-      className="relative isolate h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ice"
+      className="grain relative isolate h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ice"
     >
-      {/* fotografia */}
-      <motion.div style={{ y: parY }} className="absolute inset-0 overflow-hidden lg:left-[26%]">
+      {/* fotografia: enquadramento original, dissolvida no fundo por máscara */}
+      <motion.div style={{ y: parY }} className="absolute inset-x-0 top-16 h-[44%] sm:top-0 sm:h-[60%] lg:inset-y-0 lg:left-auto lg:right-0 lg:h-full lg:w-[76%]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_55%_at_60%_50%,rgba(109,114,117,.35),transparent_70%)]" />
+        <div className="absolute inset-0 lg:flex lg:items-center">
         <motion.div
           ref={frameRef}
           style={{ x: imgX, y: imgY }}
-          initial={{ scale: 1.18, opacity: 0, filter: 'blur(12px)' }}
+          initial={{ scale: 1.08, opacity: 0, filter: 'blur(10px)' }}
           animate={started ? { scale: 1, opacity: 1, filter: 'blur(0px)' } : {}}
           transition={{ duration: 2.2, ease }}
-          className="absolute -inset-4"
+          className="relative h-full w-full lg:h-auto"
         >
-          <img src={hero} alt="Modelo ajustando óculos de armação metálica fina" className="h-full w-full object-cover object-[36%_30%] lg:object-[34%_center]" fetchPriority="high" />
+          <img
+            src={hero}
+            alt="Modelo ajustando óculos de armação metálica fina"
+            fetchPriority="high"
+            className="hero-mask h-full w-full object-cover object-[42%_35%] lg:h-auto lg:object-contain"
+          />
           {fine && (
             <div
               ref={lensRef}
@@ -109,12 +113,11 @@ export function Hero({ started }: { started: boolean }) {
             </div>
           )}
         </motion.div>
-        {/* gradientes de legibilidade */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/40 lg:hidden" />
-        <div className="absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-ink via-ink/60 to-transparent lg:block" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent" />
+        </div>
+        {/* tonalização leve para casar a foto com a paleta */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(17,18,20,0)_40%,rgba(38,156,197,.08))] mix-blend-color" />
       </motion.div>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent lg:hidden" />
 
       {/* refração */}
       <motion.svg style={{ x: ringX, y: ringY }} className="pointer-events-none absolute -right-40 top-1/2 hidden h-[900px] w-[900px] -translate-y-1/2 lg:block" viewBox="0 0 900 900" aria-hidden>

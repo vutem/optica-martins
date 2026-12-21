@@ -16,6 +16,7 @@ export const NAV: { label: string; section: string; category?: Category | null }
   { label: 'Óculos de grau', section: 'colecao', category: 'grau' },
   { label: 'Óculos de sol', section: 'colecao', category: 'sol' },
   { label: 'Lentes de contato', section: 'colecao', category: 'lentes' },
+  { label: 'Relógios', section: 'relogios' },
   { label: 'Marcas', section: 'marcas' },
   { label: 'Sobre nós', section: 'essencia' },
   { label: 'Contato', section: 'contato' },
@@ -39,6 +40,7 @@ export function Header() {
 
   const count = cart.reduce((s, i) => s + i.qty, 0)
   const isActive = (n: (typeof NAV)[number]) =>
+    (n.section === 'relogios' && route.name === 'watches') ||
     route.name === 'home' && (n.category ? route.section === 'colecao' && categoryFilter === n.category : route.section === n.section || (!route.section && n.section === 'inicio'))
 
   return (
@@ -60,15 +62,15 @@ export function Header() {
           </a>
 
           <nav aria-label="Principal" className="mx-auto hidden xl:block">
-            <ul className="flex items-center gap-1">
-              {NAV.map((n) => (
+            <ul className="flex items-center gap-0.5">
+              {NAV.filter((n) => n.section !== 'inicio').map((n) => (
                 <li key={n.label}>
                   <button
                     onClick={() => go(n.section, n.category ?? (n.section === 'colecao' ? null : undefined))}
-                    className={cn('group relative rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors', isActive(n) ? 'text-white' : 'text-ice/70 hover:text-white')}
+                    className={cn('group relative rounded-full px-3 py-2 text-[13.5px] font-medium transition-colors', isActive(n) ? 'text-white' : 'text-ice/70 hover:text-white')}
                   >
                     {n.label}
-                    <span className={cn('absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-lens transition-transform duration-500 ease-lux', isActive(n) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
+                    <span className={cn('absolute inset-x-3 -bottom-0.5 h-px origin-left bg-lens transition-transform duration-500 ease-lux', isActive(n) ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100')} />
                   </button>
                 </li>
               ))}

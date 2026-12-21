@@ -20,6 +20,10 @@ const LENS_OPTIONS: Record<Product['category'], { id: string; label: string; not
     { id: 'grau-solar', label: 'Lentes solares com grau', note: 'Orçamento conforme sua receita', add: 0 },
   ],
   lentes: [{ id: 'receita', label: 'Mediante prescrição', note: 'Apresente sua receita na loja', add: 0 }],
+  relogios: [
+    { id: 'padrao', label: 'Relógio', note: 'Ajuste de pulseira incluso', add: 0 },
+    { id: 'presente', label: 'Embalagem para presente', note: 'Sem custo adicional', add: 0 },
+  ],
 }
 
 const VIEWS: { id: View; label: string }[] = [
@@ -118,7 +122,7 @@ export function ProductBuyBox({ product, compact = false, onAdded, onDetails }: 
 
         {product.sizes.length > 0 && (
           <fieldset className="mt-6">
-            <legend className="mb-3 text-sm font-semibold">Tamanho {product.category !== 'lentes' && <span className="font-normal text-graphite">(largura da lente em mm)</span>}</legend>
+            <legend className="mb-3 text-sm font-semibold">{product.category === 'relogios' ? 'Caixa' : 'Tamanho'} {(product.category === 'grau' || product.category === 'sol') && <span className="font-normal text-graphite">(largura da lente em mm)</span>}</legend>
             <div className="flex flex-wrap gap-2">
               {product.sizes.map((s) => (
                 <button key={s} onClick={() => setSize(s)} aria-pressed={size === s} className={cn('h-11 min-w-14 rounded-full px-4 text-sm font-semibold ring-1 transition', size === s ? 'bg-ink text-ice ring-ink' : 'ring-ink/15 hover:ring-ink/40')}>{s}</button>

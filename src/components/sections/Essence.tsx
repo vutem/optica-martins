@@ -1,7 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { Gem, Glasses, HeartHandshake } from 'lucide-react'
 import { useRef } from 'react'
-import equip from '../../assets/img/equip.jpg'
 import { Eyebrow, Reveal } from '../ui/Reveal'
 
 const STATEMENT =
@@ -34,26 +33,19 @@ export function Essence() {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="relative overflow-hidden rounded-[28px] lg:col-span-5">
-            <img src={equip} alt="Equipamento óptico profissional em detalhe" loading="lazy" className="h-[320px] w-full object-cover grayscale-[30%] lg:h-full" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-ink/70 to-transparent" />
-            <p className="absolute bottom-6 left-6 right-6 text-sm text-ice/80">Tecnologia a serviço do atendimento, não no lugar dele.</p>
-          </Reveal>
-          <ul className="grid gap-px overflow-hidden rounded-[28px] bg-white/10 lg:col-span-7">
-            {PILLARS.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.1} className="group flex gap-6 bg-ink p-7 transition-colors duration-500 hover:bg-ink-800 sm:p-9">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/15 text-lens transition-all duration-500 group-hover:border-lens group-hover:bg-lens group-hover:text-white">
-                  <p.icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
-                  <p className="mt-2 max-w-[460px] text-[15.5px] leading-relaxed text-ice/65">{p.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-20 grid gap-px overflow-hidden rounded-[28px] bg-white/10 lg:mt-28 lg:grid-cols-3">
+          {PILLARS.map((p, i) => (
+            <Reveal as="li" key={p.title} delay={i * 0.1} className="group flex flex-col gap-6 bg-ink p-7 transition-colors duration-500 hover:bg-ink-800 sm:p-9">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/15 text-lens transition-all duration-500 group-hover:border-lens group-hover:bg-lens group-hover:text-white">
+                <p.icon className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight">{p.title}</h3>
+                <p className="mt-2 max-w-[460px] text-[15.5px] leading-relaxed text-ice/65">{p.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   )

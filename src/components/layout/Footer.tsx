@@ -52,7 +52,7 @@ export function Footer() {
         </div>
 
         <FooterCol title="Navegação" className="lg:col-span-2">
-          {NAV.filter((n) => !n.category).map((n) => (
+          {NAV.filter((n) => !n.category && n.section !== 'relogios').map((n) => (
             <li key={n.label}><button onClick={() => go(n.section)} className="hover:text-white">{n.label}</button></li>
           ))}
         </FooterCol>
@@ -60,6 +60,7 @@ export function Footer() {
           {NAV.filter((n) => n.category).map((n) => (
             <li key={n.label}><button onClick={() => go(n.section, n.category)} className="hover:text-white">{n.label}</button></li>
           ))}
+          <li><button onClick={() => go('relogios')} className="hover:text-white">Relógios</button></li>
           <li><button onClick={() => go('estilo')} className="hover:text-white">Descubra seu estilo</button></li>
         </FooterCol>
         <FooterCol title="Contato" className="lg:col-span-2">

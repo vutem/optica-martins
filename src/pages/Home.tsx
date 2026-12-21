@@ -6,6 +6,7 @@ import { Essence } from '../components/sections/Essence'
 import { Hero } from '../components/sections/Hero'
 import { Services } from '../components/sections/Services'
 import { StyleQuiz } from '../components/sections/StyleQuiz'
+import { WatchFeature } from '../components/sections/WatchFeature'
 
 export function Home({ started }: { started: boolean }) {
   return (
@@ -14,6 +15,7 @@ export function Home({ started }: { started: boolean }) {
       <Categories />
       <Essence />
       <Collection />
+      <WatchFeature />
       <StyleQuiz />
       <Services />
       <Booking />

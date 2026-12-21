@@ -134,10 +134,10 @@ function SearchPanel() {
   const results = useMemo(() => {
     const t = norm(q.trim())
     if (!t) return []
-    return products.filter((p) => norm([p.name, p.brand, p.shape, p.material, p.colorFamily, p.category === 'grau' ? 'grau' : p.category === 'sol' ? 'sol solar' : 'lentes contato', ...p.tags].join(' ')).includes(t))
+    return products.filter((p) => norm([p.name, p.brand, p.shape, p.material, p.colorFamily, p.category === 'grau' ? 'grau' : p.category === 'sol' ? 'sol solar' : p.category === 'relogios' ? 'relogio relogios pulso' : 'lentes contato', ...p.tags].join(' ')).includes(t))
   }, [q, products])
 
-  const suggestions = ['Redondo', 'Titânio', 'Aviador', 'Gatinho', 'Polarizado', 'Lentes de contato']
+  const suggestions = ['Redondo', 'Titânio', 'Aviador', 'Gatinho', 'Polarizado', 'Relógio']
 
   return (
     <Drawer open={open} onClose={() => openPanel(null)} title="Buscar" side="top">

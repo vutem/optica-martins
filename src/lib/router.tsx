@@ -11,14 +11,16 @@ export type Route =
   | { name: 'product'; slug: string }
   | { name: 'privacy' }
   | { name: 'terms' }
+  | { name: 'watches' }
 
-const HOME_SECTIONS = ['inicio', 'categorias', 'essencia', 'colecao', 'estilo', 'servicos', 'agendar', 'marcas', 'contato']
+const HOME_SECTIONS = ['inicio', 'categorias', 'essencia', 'colecao', 'tempo', 'estilo', 'servicos', 'agendar', 'marcas', 'contato']
 
 function parse(hash: string): Route {
   const h = decodeURIComponent(hash.replace(/^#/, ''))
   if (h.startsWith('produto-')) return { name: 'product', slug: h.slice(8) }
   if (h === 'privacidade') return { name: 'privacy' }
   if (h === 'termos') return { name: 'terms' }
+  if (h === 'relogios') return { name: 'watches' }
   return { name: 'home', section: HOME_SECTIONS.includes(h) ? h : undefined }
 }
 
@@ -26,6 +28,7 @@ export function routeHash(r: Route) {
   if (r.name === 'product') return `#produto-${r.slug}`
   if (r.name === 'privacy') return '#privacidade'
   if (r.name === 'terms') return '#termos'
+  if (r.name === 'watches') return '#relogios'
   return r.section ? `#${r.section}` : '#inicio'
 }
 

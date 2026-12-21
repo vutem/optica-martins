@@ -14,6 +14,7 @@ const CATS: { id: Category | null; label: string }[] = [
   { id: 'grau', label: 'Óculos de grau' },
   { id: 'sol', label: 'Óculos de sol' },
   { id: 'lentes', label: 'Lentes de contato' },
+  { id: 'relogios', label: 'Relógios' },
 ]
 const GENDERS: { id: Gender; label: string }[] = [
   { id: 'masculino', label: 'Masculino' },

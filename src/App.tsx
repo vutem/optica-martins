@@ -10,6 +10,7 @@ import { RouterProvider, scrollToSection, useRouter } from './lib/router'
 import { Home } from './pages/Home'
 import { LegalPage } from './pages/LegalPage'
 import { ProductPage } from './pages/ProductPage'
+import { WatchesPage } from './pages/WatchesPage'
 import { ShopProvider } from './store/shop'
 
 export default function App() {
@@ -65,6 +66,7 @@ function Shell() {
           {route.name === 'product' && <ProductPage slug={route.slug} />}
           {route.name === 'privacy' && <LegalPage kind="privacy" />}
           {route.name === 'terms' && <LegalPage kind="terms" />}
+          {route.name === 'watches' && <WatchesPage />}
         </motion.main>
       </AnimatePresence>
       <Footer />

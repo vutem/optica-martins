@@ -11,7 +11,8 @@ export function useGo() {
     (section: string, category?: Category | null) => {
       if (category !== undefined) setCategoryFilter(category)
       openPanel(null)
-      navigate({ name: 'home', section })
+      if (section === 'relogios') navigate({ name: 'watches' })
+      else navigate({ name: 'home', section })
     },
     [navigate, setCategoryFilter, openPanel],
   )

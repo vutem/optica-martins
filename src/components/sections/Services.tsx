@@ -18,30 +18,37 @@ export function Services() {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const scale = useTransform(scrollYProgress, [0, 0.5], reduce ? [1, 1] : [1.08, 1])
+  const scale = useTransform(scrollYProgress, [0, 0.5], reduce ? [1, 1] : [1.04, 1])
   const rot = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90])
 
   return (
     <section id="servicos" className="relative bg-ice py-24 text-ink sm:py-32">
       <div className="mx-auto max-w-site px-5 sm:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div ref={ref} className="relative overflow-hidden rounded-[32px] bg-ink lg:col-span-6 lg:min-h-[560px]">
-            <motion.img style={{ scale }} src={equip} alt="Refrator e lentes de equipamento óptico profissional" loading="lazy" className="h-[380px] w-full object-cover sm:h-[480px] lg:absolute lg:inset-0 lg:h-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/30" />
-            {/* sobreposição técnica */}
-            <motion.svg style={{ rotate: rot }} viewBox="0 0 200 200" className="pointer-events-none absolute right-[8%] top-[12%] w-[38%] opacity-80" aria-hidden>
-              <circle cx="100" cy="100" r="96" fill="none" stroke="#fff" strokeOpacity=".25" />
-              <circle cx="100" cy="100" r="70" fill="none" stroke="#269CC5" strokeDasharray="2 6" />
-              {Array.from({ length: 36 }).map((_, i) => (
-                <line key={i} x1="100" y1="4" x2="100" y2={i % 3 ? 10 : 16} stroke="#fff" strokeOpacity=".4" transform={`rotate(${i * 10} 100 100)`} />
-              ))}
-              <line x1="100" y1="60" x2="100" y2="140" stroke="#fff" strokeOpacity=".3" />
-              <line x1="60" y1="100" x2="140" y2="100" stroke="#fff" strokeOpacity=".3" />
-            </motion.svg>
-            <div className="absolute bottom-0 left-0 right-0 flex flex-wrap gap-2 p-6 sm:p-8">
-              {['Atendimento com hora marcada', 'Equipe dedicada', 'Ajustes e manutenção'].map((t) => (
-                <span key={t} className="rounded-full bg-white/10 px-3.5 py-2 text-xs font-medium text-ice ring-1 ring-white/20 backdrop-blur-md">{t}</span>
-              ))}
+          <div ref={ref} className="grain relative flex flex-col overflow-hidden rounded-[32px] bg-ink text-ice lg:col-span-6">
+            {/* foto no enquadramento original, dissolvida no fundo escuro */}
+            <div className="relative">
+              <motion.img style={{ scale }} src={equip} alt="Refrator e lentes de equipamento óptico profissional" loading="lazy" className="aspect-[2.3/1] w-full object-cover [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_80%_at_70%_40%,rgba(38,156,197,.18),transparent_70%)] mix-blend-screen" />
+            </div>
+            <div className="relative flex flex-1 flex-col justify-between gap-10 p-6 pt-2 sm:p-10 sm:pt-2">
+              <div className="flex items-center gap-6">
+                <motion.svg style={{ rotate: rot }} viewBox="0 0 200 200" className="h-28 w-28 shrink-0" aria-hidden>
+                  <circle cx="100" cy="100" r="96" fill="none" stroke="#fff" strokeOpacity=".25" />
+                  <circle cx="100" cy="100" r="70" fill="none" stroke="#269CC5" strokeDasharray="2 6" />
+                  {Array.from({ length: 36 }).map((_, i) => (
+                    <line key={i} x1="100" y1="4" x2="100" y2={i % 3 ? 10 : 16} stroke="#fff" strokeOpacity=".4" transform={`rotate(${i * 10} 100 100)`} />
+                  ))}
+                  <line x1="100" y1="60" x2="100" y2="140" stroke="#fff" strokeOpacity=".3" />
+                  <line x1="60" y1="100" x2="140" y2="100" stroke="#fff" strokeOpacity=".3" />
+                </motion.svg>
+                <p className="max-w-[320px] text-[17px] leading-relaxed text-ice/75">Tecnologia a serviço do atendimento, não no lugar dele.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {['Atendimento com hora marcada', 'Equipe dedicada', 'Ajustes e manutenção'].map((t) => (
+                  <span key={t} className="rounded-full bg-white/10 px-3.5 py-2 text-xs font-medium text-ice ring-1 ring-white/20">{t}</span>
+                ))}
+              </div>
             </div>
           </div>
 

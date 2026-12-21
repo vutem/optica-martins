@@ -4,13 +4,15 @@ import { ProductCard } from '../components/product/ProductCard'
 import { Button } from '../components/ui/Button'
 import { Reveal } from '../components/ui/Reveal'
 import { useGo } from '../lib/useGo'
+import { useRouter } from '../lib/router'
 import { useShop } from '../store/shop'
 
-const CAT_LABEL = { grau: 'Óculos de grau', sol: 'Óculos de sol', lentes: 'Lentes de contato' } as const
+const CAT_LABEL = { grau: 'Óculos de grau', sol: 'Óculos de sol', lentes: 'Lentes de contato', relogios: 'Relógios' } as const
 
 export function ProductPage({ slug }: { slug: string }) {
   const { products } = useShop()
   const go = useGo()
+  const { navigate } = useRouter()
   const p = products.find((x) => x.slug === slug)
 
   if (!p)
@@ -34,7 +36,7 @@ export function ProductPage({ slug }: { slug: string }) {
             <ArrowLeft className="h-4 w-4" /> Coleção
           </button>
           <span>/</span>
-          <button onClick={() => go('colecao', p.category)} className="hover:text-ink">{CAT_LABEL[p.category]}</button>
+          <button onClick={() => (p.category === 'relogios' ? navigate({ name: 'watches' }) : go('colecao', p.category))} className="hover:text-ink">{CAT_LABEL[p.category]}</button>
           <span>/</span>
           <span className="text-ink">{p.name}</span>
         </nav>

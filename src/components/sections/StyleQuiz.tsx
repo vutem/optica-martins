@@ -86,7 +86,7 @@ export function StyleQuiz() {
     if (!done) return []
     const max = 10
     return products
-      .filter((p) => p.category !== 'lentes')
+      .filter((p) => p.category === 'grau' || p.category === 'sol')
       .map((p) => {
         const why: string[] = []
         let s = 0
