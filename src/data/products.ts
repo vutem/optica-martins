@@ -1,0 +1,206 @@
+import type { Product } from './types'
+
+/**
+ * Catálogo de demonstração. Preços e modelos são exemplos para a vitrine.
+ * Com Supabase configurado, o catálogo é lido da tabela `products`.
+ */
+const v = (id: string, name: string, frame: string, accent: string, lens = 'rgba(200,220,235,0.18)') => ({ id, name, frame, accent, lens })
+const SUN_SMOKE = 'rgba(30,32,36,0.82)'
+const SUN_BROWN = 'rgba(78,52,34,0.8)'
+const SUN_GREEN = 'rgba(46,62,48,0.82)'
+const SUN_BLUE = 'rgba(28,70,98,0.78)'
+
+export const products: Product[] = [
+  {
+    id: 'p01', slug: 'lumen-quadrado', name: 'Lumen', brand: 'Martins Atelier', category: 'grau',
+    gender: 'unissex', shape: 'quadrado', material: 'acetato', colorFamily: 'preto',
+    price: 689, availability: 'em-estoque', isNew: true,
+    description: 'Acetato polido à mão com linhas retas e cantos suavizados. Um clássico de presença firme para o dia a dia.',
+    details: [
+      { label: 'Material', value: 'Acetato de celulose' },
+      { label: 'Dobradiça', value: 'Flex de 5 cilindros' },
+      { label: 'Medidas', value: '52 □ 19 — 145' },
+      { label: 'Peso', value: '24 g' },
+    ],
+    sizes: ['50', '52', '54'],
+    variants: [v('preto', 'Preto ônix', '#121315', '#C9CBCF'), v('havana', 'Havana escuro', '#3B2418', '#C9A46B'), v('cristal', 'Cristal fumê', 'rgba(70,74,80,0.55)', '#C9CBCF')],
+    tags: ['acetato', 'clássico'], style: { vibe: ['classico', 'minimal'], presence: 'marcante' },
+  },
+  {
+    id: 'p02', slug: 'aura-gatinho', name: 'Aura', brand: 'Martins Atelier', category: 'grau',
+    gender: 'feminino', shape: 'gatinho', material: 'acetato', colorFamily: 'marrom',
+    price: 749, availability: 'ultimas-unidades',
+    description: 'Gatinho contemporâneo com ponta elevada e ponte keyhole. Feminilidade com assinatura editorial.',
+    details: [
+      { label: 'Material', value: 'Acetato italiano' },
+      { label: 'Ponte', value: 'Keyhole' },
+      { label: 'Medidas', value: '53 □ 17 — 140' },
+      { label: 'Peso', value: '22 g' },
+    ],
+    sizes: ['51', '53'],
+    variants: [v('tartaruga', 'Tartaruga mel', '#6B3E1F', '#D8B47A'), v('vinho', 'Bordô', '#4A1621', '#D8B47A'), v('preto', 'Preto', '#141416', '#D8B47A')],
+    tags: ['gatinho', 'feminino'], style: { vibe: ['criativo', 'ousado'], presence: 'marcante' },
+  },
+  {
+    id: 'p03', slug: 'orbita-redondo', name: 'Órbita', brand: 'Martins Titanium', category: 'grau',
+    gender: 'unissex', shape: 'redondo', material: 'titânio', colorFamily: 'dourado',
+    price: 1190, availability: 'em-estoque', isNew: true,
+    description: 'Redondo em titânio beta, ultraleve e hipoalergênico. Um traço fino que desaparece no rosto.',
+    details: [
+      { label: 'Material', value: 'Titânio beta' },
+      { label: 'Plaquetas', value: 'Silicone ajustável' },
+      { label: 'Medidas', value: '48 □ 21 — 145' },
+      { label: 'Peso', value: '11 g' },
+    ],
+    sizes: ['46', '48', '50'],
+    variants: [v('ouro', 'Ouro escovado', '#B8955A', '#B8955A'), v('prata', 'Prata', '#A9ADB3', '#A9ADB3'), v('grafite', 'Grafite', '#3A3C41', '#3A3C41')],
+    tags: ['titânio', 'leve'], style: { vibe: ['minimal', 'criativo'], presence: 'discreto' },
+  },
+  {
+    id: 'p04', slug: 'linea-retangular', name: 'Línea', brand: 'Martins Essential', category: 'grau',
+    gender: 'masculino', shape: 'retangular', material: 'misto', colorFamily: 'cinza',
+    price: 529, compareAt: 619, availability: 'em-estoque',
+    description: 'Retangular com frente em acetato e hastes metálicas. Discreto, preciso e confortável em jornadas longas.',
+    details: [
+      { label: 'Material', value: 'Acetato e aço inoxidável' },
+      { label: 'Hastes', value: 'Aço com ponteira de acetato' },
+      { label: 'Medidas', value: '55 □ 18 — 145' },
+      { label: 'Peso', value: '19 g' },
+    ],
+    sizes: ['53', '55'],
+    variants: [v('grafite', 'Grafite', '#2B2D31', '#9EA2A8'), v('azul', 'Azul noturno', '#1B2A3D', '#9EA2A8'), v('preto', 'Preto fosco', '#18191B', '#5D6066')],
+    tags: ['executivo'], style: { vibe: ['classico', 'minimal'], presence: 'discreto' },
+  },
+  {
+    id: 'p05', slug: 'prisma-hexagonal', name: 'Prisma', brand: 'Martins Titanium', category: 'grau',
+    gender: 'unissex', shape: 'hexagonal', material: 'metal', colorFamily: 'prata',
+    price: 879, availability: 'sob-encomenda',
+    description: 'Geometria hexagonal em metal fino. Para quem gosta de um detalhe arquitetônico no rosto.',
+    details: [
+      { label: 'Material', value: 'Monel com banho de ródio' },
+      { label: 'Plaquetas', value: 'Silicone ajustável' },
+      { label: 'Medidas', value: '50 □ 20 — 145' },
+      { label: 'Peso', value: '14 g' },
+    ],
+    sizes: ['50', '52'],
+    variants: [v('prata', 'Prata', '#B7BBC1', '#B7BBC1'), v('ouro', 'Ouro rosé', '#C49A86', '#C49A86'), v('preto', 'Preto', '#25262A', '#25262A')],
+    tags: ['geométrico'], style: { vibe: ['criativo', 'minimal'], presence: 'marcante' },
+  },
+  {
+    id: 'p06', slug: 'clube-clubmaster', name: 'Clube', brand: 'Martins Essential', category: 'grau',
+    gender: 'masculino', shape: 'clubmaster', material: 'misto', colorFamily: 'havana',
+    price: 599, availability: 'em-estoque',
+    description: 'Sobrancelha marcada em acetato e aro inferior metálico. Referência vintage com acabamento atual.',
+    details: [
+      { label: 'Material', value: 'Acetato e metal' },
+      { label: 'Estilo', value: 'Browline' },
+      { label: 'Medidas', value: '51 □ 20 — 145' },
+      { label: 'Peso', value: '21 g' },
+    ],
+    sizes: ['49', '51'],
+    variants: [v('havana', 'Havana e ouro', '#4A2C1A', '#C2A06A'), v('preto', 'Preto e prata', '#151618', '#AEB2B8')],
+    tags: ['vintage'], style: { vibe: ['classico', 'ousado'], presence: 'marcante' },
+  },
+  {
+    id: 'p07', slug: 'oasis-oval', name: 'Oásis', brand: 'Martins Atelier', category: 'grau',
+    gender: 'feminino', shape: 'oval', material: 'acetato', colorFamily: 'rosa',
+    price: 659, availability: 'em-estoque',
+    description: 'Oval delicado em acetato translúcido. Leve na forma, suave no rosto.',
+    details: [
+      { label: 'Material', value: 'Acetato translúcido' },
+      { label: 'Medidas', value: '49 □ 19 — 140' },
+      { label: 'Peso', value: '18 g' },
+    ],
+    sizes: ['49'],
+    variants: [v('nude', 'Nude translúcido', 'rgba(196,150,130,0.7)', '#C9CBCF'), v('cristal', 'Cristal', 'rgba(210,214,220,0.55)', '#C9CBCF'), v('verde', 'Sálvia', 'rgba(120,140,118,0.75)', '#C9CBCF')],
+    tags: ['translúcido'], style: { vibe: ['minimal', 'criativo'], presence: 'discreto' },
+  },
+  {
+    id: 'p08', slug: 'horizonte-aviador', name: 'Horizonte', brand: 'Martins Sol', category: 'sol',
+    gender: 'unissex', shape: 'aviador', material: 'metal', colorFamily: 'dourado',
+    price: 899, availability: 'em-estoque', isNew: true,
+    description: 'Aviador de ponte dupla com lentes polarizadas e proteção UV400. Ícone atemporal, construção precisa.',
+    details: [
+      { label: 'Lentes', value: 'Polarizadas, UV400' },
+      { label: 'Material', value: 'Aço inoxidável' },
+      { label: 'Medidas', value: '58 □ 14 — 140' },
+      { label: 'Peso', value: '27 g' },
+    ],
+    sizes: ['55', '58'],
+    variants: [v('ouro', 'Ouro / fumê', '#B8955A', '#B8955A', SUN_SMOKE), v('prata', 'Prata / azul', '#AEB2B8', '#AEB2B8', SUN_BLUE), v('preto', 'Preto / verde G15', '#232428', '#232428', SUN_GREEN)],
+    tags: ['polarizado'], style: { vibe: ['classico', 'ousado'], presence: 'marcante' },
+  },
+  {
+    id: 'p09', slug: 'riviera-gatinho-sol', name: 'Riviera', brand: 'Martins Sol', category: 'sol',
+    gender: 'feminino', shape: 'gatinho', material: 'acetato', colorFamily: 'preto',
+    price: 829, availability: 'em-estoque',
+    description: 'Gatinho solar de acetato espesso com lentes degradê. Glamour de verão com proteção UV400.',
+    details: [
+      { label: 'Lentes', value: 'Degradê, UV400' },
+      { label: 'Material', value: 'Acetato' },
+      { label: 'Medidas', value: '55 □ 18 — 145' },
+      { label: 'Peso', value: '30 g' },
+    ],
+    sizes: ['55'],
+    variants: [v('preto', 'Preto / fumê', '#121315', '#D8B47A', SUN_SMOKE), v('tartaruga', 'Tartaruga / marrom', '#5A3218', '#D8B47A', SUN_BROWN)],
+    tags: ['degradê'], style: { vibe: ['ousado', 'criativo'], presence: 'marcante' },
+  },
+  {
+    id: 'p10', slug: 'costa-quadrado-sol', name: 'Costa', brand: 'Martins Sol', category: 'sol',
+    gender: 'masculino', shape: 'quadrado', material: 'acetato', colorFamily: 'havana',
+    price: 779, availability: 'ultimas-unidades',
+    description: 'Quadrado robusto com lentes polarizadas. Feito para luz intensa e dias longos ao ar livre.',
+    details: [
+      { label: 'Lentes', value: 'Polarizadas, UV400' },
+      { label: 'Material', value: 'Acetato' },
+      { label: 'Medidas', value: '54 □ 19 — 145' },
+      { label: 'Peso', value: '31 g' },
+    ],
+    sizes: ['54'],
+    variants: [v('havana', 'Havana / marrom', '#4A2C1A', '#C2A06A', SUN_BROWN), v('preto', 'Preto / fumê', '#151618', '#AEB2B8', SUN_SMOKE)],
+    tags: ['polarizado'], style: { vibe: ['classico', 'ousado'], presence: 'marcante' },
+  },
+  {
+    id: 'p11', slug: 'mare-redondo-sol', name: 'Maré', brand: 'Martins Sol', category: 'sol',
+    gender: 'unissex', shape: 'redondo', material: 'metal', colorFamily: 'prata',
+    price: 699, availability: 'em-estoque',
+    description: 'Redondo leve em metal com lentes espelhadas azuis. Um toque solar descontraído.',
+    details: [
+      { label: 'Lentes', value: 'Espelhadas, UV400' },
+      { label: 'Material', value: 'Metal' },
+      { label: 'Medidas', value: '50 □ 21 — 145' },
+      { label: 'Peso', value: '17 g' },
+    ],
+    sizes: ['50'],
+    variants: [v('prata', 'Prata / azul', '#AEB2B8', '#AEB2B8', SUN_BLUE), v('ouro', 'Ouro / verde', '#B8955A', '#B8955A', SUN_GREEN)],
+    tags: ['espelhado'], style: { vibe: ['criativo', 'minimal'], presence: 'discreto' },
+  },
+  {
+    id: 'p12', slug: 'clareza-diaria', name: 'Clareza Diária', brand: 'Seleção Martins', category: 'lentes',
+    gender: 'unissex', shape: 'redondo', material: 'misto', colorFamily: 'incolor',
+    price: 189, availability: 'em-estoque',
+    description: 'Lentes de contato descartáveis diárias, caixa com 30 unidades. A escolha e a adaptação exigem prescrição e orientação profissional.',
+    details: [
+      { label: 'Descarte', value: 'Diário' },
+      { label: 'Caixa', value: '30 lentes' },
+      { label: 'Uso', value: 'Mediante prescrição' },
+    ],
+    sizes: ['Sob receita'],
+    variants: [v('incolor', 'Incolor', 'rgba(140,190,220,0.45)', '#269CC5', 'rgba(180,215,235,0.35)')],
+    tags: ['descartável'], style: { vibe: ['minimal'], presence: 'discreto' },
+  },
+  {
+    id: 'p13', slug: 'conforto-mensal', name: 'Conforto Mensal', brand: 'Seleção Martins', category: 'lentes',
+    gender: 'unissex', shape: 'redondo', material: 'misto', colorFamily: 'incolor',
+    price: 159, availability: 'sob-encomenda',
+    description: 'Lentes de contato de descarte mensal, caixa com 6 unidades. Disponíveis mediante prescrição.',
+    details: [
+      { label: 'Descarte', value: 'Mensal' },
+      { label: 'Caixa', value: '6 lentes' },
+      { label: 'Uso', value: 'Mediante prescrição' },
+    ],
+    sizes: ['Sob receita'],
+    variants: [v('incolor', 'Incolor', 'rgba(140,190,220,0.45)', '#269CC5', 'rgba(180,215,235,0.35)')],
+    tags: ['mensal'], style: { vibe: ['minimal'], presence: 'discreto' },
+  },
+]

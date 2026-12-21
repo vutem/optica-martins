@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-ink font-sans text-ink;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #269cc5;
+    color: #fff;
+  }
+  :focus-visible {
+    outline-color: #269cc5;
+  }
+}
+
+@layer components {
+  .input {
+    @apply h-12 w-full rounded-2xl border border-ink/15 bg-white px-4 text-[16px] text-ink outline-none transition placeholder:text-ink/30 focus:border-lens focus:ring-4 focus:ring-lens/15;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
